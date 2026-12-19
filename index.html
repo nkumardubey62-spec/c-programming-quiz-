@@ -4,103 +4,123 @@
 <head>
     <title>C Programming Quiz</title>
 </head>
-
 <body>
 
-    <h1 align="center">C Programming Quiz</h1>
-    <hr>
+<h1>C Programming Quiz</h1>
+<p>Test your knowledge of C Programming!</p>
 
-    <h2>Welcome to C Programming Quiz!</h2>
-    <p>Test your knowledge of C Programming.</p>
+<form id="quizForm">
 
-    <form>
+<div id="questions"></div>
 
-        <h3>Q1. Who developed C Programming Language?</h3>
-        <input type="radio" name="q1"> Dennis Ritchie<br>
-        <input type="radio" name="q1"> James Gosling<br>
-        <input type="radio" name="q1"> Bjarne Stroustrup<br>
-        <input type="radio" name="q1"> Guido van Rossum<br>
-        <hr>
+<button type="submit">Submit Quiz</button>
+<button type="reset" onclick="location.reload()">Reset</button>
 
-        <h3>Q2. Which symbol is used to end a statement in C?</h3>
-        <input type="radio" name="q2"> :<br>
-        <input type="radio" name="q2"> ;<br>
-        <input type="radio" name="q2"> .<br>
-        <input type="radio" name="q2"> ,<br>
-        <hr>
+</form>
 
-        <h3>Q3. Which function is used to print output in C?</h3>
-        <input type="radio" name="q3"> scanf()<br>
-        <input type="radio" name="q3"> main()<br>
-        <input type="radio" name="q3"> printf()<br>
-        <input type="radio" name="q3"> return()<br>
-        <hr>
+<h2 id="result"></h2>
+<div id="answers"></div>
 
-        <h3>Q4. Which data type is used to store an integer?</h3>
-        <input type="radio" name="q4"> float<br>
-        <input type="radio" name="q4"> char<br>
-        <input type="radio" name="q4"> int<br>
-        <input type="radio" name="q4"> double<br>
-        <hr>
+<script>
+const quiz = [
+    {
+        q: "Who developed C language?",
+        options: ["James Gosling", "Dennis Ritchie", "Bjarne Stroustrup", "Guido van Rossum"],
+        answer: 1
+    },
+    {
+        q: "Which symbol is used to end a statement in C?",
+        options: [".", ":", ";", ","],
+        answer: 2
+    },
+    {
+        q: "Which function is used to print output?",
+        options: ["scanf()", "printf()", "main()", "get()"],
+        answer: 1
+    },
+    {
+        q: "Which header file is used for printf()?",
+        options: ["<math.h>", "<string.h>", "<stdio.h>", "<conio.h>"],
+        answer: 2
+    },
+    {
+        q: "Which data type stores an integer?",
+        options: ["float", "char", "int", "double"],
+        answer: 2
+    },
+    {
+        q: "Which loop executes at least once?",
+        options: ["for", "while", "do-while", "None"],
+        answer: 2
+    },
+    {
+        q: "Which operator is used for addition?",
+        options: ["-", "*", "+", "/"],
+        answer: 2
+    },
+    {
+        q: "What is the starting point of a C program?",
+        options: ["printf()", "main()", "scanf()", "return"],
+        answer: 1
+    },
+    {
+        q: "Which format specifier is used for integer?",
+        options: ["%f", "%c", "%d", "%s"],
+        answer: 2
+    },
+    {
+        q: "Which keyword is used to return a value?",
+        options: ["break", "return", "continue", "exit"],
+        answer: 1
+    },
+    {
+        q: "Who is the owner of this C Programming Quiz Website?",
+        options: ["Dennis Ritchie", "James Gosling", "Naman Dubey"],
+        answer: 2
+    }
+];
 
-        <h3>Q5. Which header file is used for printf() and scanf()?</h3>
-        <input type="radio" name="q5"> stdlib.h<br>
-        <input type="radio" name="q5"> stdio.h<br>
-        <input type="radio" name="q5"> math.h<br>
-        <input type="radio" name="q5"> string.h<br>
-        <hr>
+const container = document.getElementById("questions");
 
-        <h3>Q6. Which operator is used for modulus in C?</h3>
-        <input type="radio" name="q6"> /<br>
-        <input type="radio" name="q6"> %<br>
-        <input type="radio" name="q6"> *<br>
-        <input type="radio" name="q6"> +<br>
-        <hr>
+quiz.forEach((item, index) => {
+    let html = `<h3>Q${index + 1}. ${item.q}</h3>`;
 
-        <h3>Q7. Which loop executes at least once?</h3>
-        <input type="radio" name="q7"> for loop<br>
-        <input type="radio" name="q7"> while loop<br>
-        <input type="radio" name="q7"> do-while loop<br>
-        <input type="radio" name="q7"> None of these<br>
-        <hr>
+    item.options.forEach((option, i) => {
+        html += `
+        <label>
+            <input type="radio" name="q${index}" value="${i}">
+            ${option}
+        </label><br>`;
+    });
 
-        <h3>Q8. Which keyword is used to declare a constant in C?</h3>
-        <input type="radio" name="q8"> constant<br>
-        <input type="radio" name="q8"> const<br>
-        <input type="radio" name="q8"> fixed<br>
-        <input type="radio" name="q8"> static<br>
-        <hr>
+    container.innerHTML += html;
+});
 
-        <h3>Q9. Which index does an array start with in C?</h3>
-        <input type="radio" name="q9"> 0<br>
-        <input type="radio" name="q9"> 1<br>
-        <input type="radio" name="q9"> -1<br>
-        <input type="radio" name="q9"> 2<br>
-        <hr>
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+    event.preventDefault();
 
-        <h3>Q10. Which keyword is used to return a value from a function?</h3>
-        <input type="radio" name="q10"> break<br>
-        <input type="radio" name="q10"> continue<br>
-        <input type="radio" name="q10"> return<br>
-        <input type="radio" name="q10"> exit<br>
-        <hr>
+    let score = 0;
+    let output = "";
 
-        <h3>Q11. Who is the owner of this C Programming Quiz Website?</h3>
-        <input type="radio" name="q11"> Naman Dubey<br>
-        <input type="radio" name="q11"> Dennis Ritchie<br>
-        <input type="radio" name="q11"> James Gosling<br>
-        <hr>
+    quiz.forEach((item, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
 
-        <input type="submit" value="Submit Quiz">
-        <input type="reset" value="Reset Answers">
+        if (selected && Number(selected.value) === item.answer) {
+            score++;
+            output += `<p>Q${index + 1}: Correct!</p>`;
+        } else {
+            output += `<p>Q${index + 1}: Incorrect! Correct answer: ${item.options[item.answer]}</p>`;
+        }
+    });
 
-    </form>
+    document.getElementById("result").innerText =
+        `Your Score: ${score} / ${quiz.length}`;
 
-    <hr>
-
-    <p align="center">
-        Created by Naman Dubey | Section AN
-    </p>
+    document.getElementById("answers").innerHTML = output;
+});
+</script>
 
 </body>
 </html>
